@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 100vw; height: 100vh; overflow: hidden;
+    background: #0b0c0e url("1.jpg") center/cover no-repeat;
+    font-family: "Segoe UI", Arial, sans-serif; color: #e6e6e6;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: background-image 1s ease-in-out;
+  }
+  .overlay {
+    position: fixed; inset: 0;
+    background: radial-gradient(circle at center, rgba(10,11,14,0.35) 0%, rgba(8,9,11,0.88) 100%);
+    z-index: 1;
+  }
+  .center { position: relative; z-index: 2; margin: auto; text-align: center; }
+  .center img { max-width: 460px; width: 70vw; filter: drop-shadow(0 6px 24px rgba(0,0,0,0.85)); }
+  .subtitle {
+    margin-top: 10px; letter-spacing: 4px; font-size: 13px;
+    text-transform: uppercase; color: #b5a98f;
+  }
+  .footer {
+    position: relative; z-index: 2; width: 100%; padding: 28px 48px;
+    background: linear-gradient(to top, rgba(8,9,11,0.95), rgba(8,9,11,0));
+  }
+  .status-row {
+    display: flex; justify-content: space-between; font-size: 13px;
+    color: #cccccc; margin-bottom: 8px; letter-spacing: 0.5px;
+  }
+  .bar-bg { width: 100%; height: 6px; background: rgba(255,255,255,0.12); }
+  .bar-fill { width: 15%; height: 100%; background: #c5b38a; transition: width 0.25s ease; }
+</style>
+</head>
+<body>
+  <div class="overlay"></div>
+  <div class="center">
+    <img src="logo.png" alt="New York City">
+    <div class="subtitle">New York City &bull; 2003</div>
+  </div>
+  <div class="footer">
+    <div class="status-row">
+      <span id="status">Connecting to server...</span>
+      <span id="map">rp_nycity</span>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
+  </div>
+  <script>
+    var bgs = ["1.jpg", "2.jpg", "3.jpg"], idx = 0;
+    setInterval(function() {
+      idx = (idx + 1) % bgs.length;
+      document.body.style.backgroundImage = 'url("' + bgs[idx] + '")';
+    }, 6000);
+
+    var totalFiles = 1, neededFiles = 1;
+    function GameDetails(servername, serverurl, mapname) {
+      if (mapname) document.getElementById("map").textContent = mapname;
+    }
+    function SetStatusChanged(status) {
+      document.getElementById("status").textContent = status;
+      if (status === "Sending client info...") document.getElementById("bar").style.width = "95%";
+    }
+    function SetFilesTotal(total) { totalFiles = Math.max(1, total); }
+    function SetFilesNeeded(needed) {
+      neededFiles = needed;
+      var pct = Math.min(90, Math.max(10, Math.round(((totalFiles - neededFiles) / totalFiles) * 90)));
+      document.getElementById("bar").style.width = pct + "%";
+    }
+  </script>
+</body>
+</html>
